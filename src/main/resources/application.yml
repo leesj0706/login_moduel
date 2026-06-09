@@ -1,0 +1,4 @@
+jwt:
+  secret: MMI0b76bgLsK8Bx7/bmcrkLyocUs4pmTjRzV9+ZBcIVO9Us0fHyX73xDXsDDpCi5GqIcNLsHQPv4l3vIuPujRw==
+  access-token-expiration: 1800000    # 30분 (ms)
+  refresh-token-expiration: 604800000 # 7일 (ms)
