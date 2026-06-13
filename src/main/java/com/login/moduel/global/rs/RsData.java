@@ -1,10 +1,22 @@
 package com.login.moduel.global.rs;
 
-public record RsData<T>(int statusCode, String msg, T data) {
+import net.minidev.json.annotate.JsonIgnore;
 
-    //데이터값이 없을때의 rsdata
-    public RsData(int statusCode, String msg){
-        this(statusCode, msg, null);
+public record RsData<T>(String resultCode, @JsonIgnore int statusCode, String msg, T data) {
+
+    public RsData(String resultCode, String msg) {
+        this(resultCode, msg, null);
     }
 
+    public RsData(String resultCode, String msg, T data) {
+        this(resultCode, parseStatusCode(resultCode), msg, data);
+    }
+
+    private static int parseStatusCode(String resultCode) {
+        try {
+            return Integer.parseInt(resultCode.split("-", 2)[0]);
+        } catch (Exception ignored) {
+            return 500;
+        }
+    }
 }
